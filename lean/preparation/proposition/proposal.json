@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a bipartite Bell scenario with $m_A,m_B\\ge 2$ measurement inputs and two successful outputs per party.",
+      "id": "scenario",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (mA mB : ℕ), 2 ≤ mA → 2 ≤ mB →\n    ∀ (s : CopeLossBox mA mB) (k : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A binary-output table is no-signalling if it is nonnegative, sums to one at each input pair, and each marginal is independent of the other party's input.",
+      "id": "no-signalling-and-vertices",
+      "lean_fragment": "def copeIsNoSignalling {mA mB : ℕ} (p : CopeBinaryBox mA mB) : Prop :=\n  (∀ x y a b, 0 ≤ p x y a b) ∧\n  (∀ x y, (∑ a : Bool, ∑ b : Bool, p x y a b) = 1) ∧\n  (∀ x y z a, (∑ b : Bool, p x y a b) = ∑ b : Bool, p x z a b) ∧\n  (∀ x z y b, (∑ a : Bool, p x y a b) = ∑ a : Bool, p z y a b)\n\ndef copeIsExtremeNoSignalling {mA mB : ℕ} (p : CopeBinaryBox mA mB) : Prop :=\n  copeIsNoSignalling p ∧\n  ∀ (q r : CopeBinaryBox mA mB) (t : ℝ), copeIsNoSignalling q →\n    copeIsNoSignalling r → 0 < t → t < 1 →\n    (∀ x y a b, p x y a b = t * q x y a b + (1 - t) * r x y a b) →\n    q = p ∧ r = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each detector succeeds independently with probability $\\eta$, and $F$ denotes failure. For $a,b\\in\\{0,1\\}$ the loss map is\n$$\n\\begin{aligned}\n(D_\\eta p)(a,b\\mid x,y)&=\\eta^2 p(a,b\\mid x,y),\\\\\n(D_\\eta p)(F,b\\mid x,y)&=\\eta(1-\\eta)p_B(b\\mid y),\\\\\n(D_\\eta p)(a,F\\mid x,y)&=\\eta(1-\\eta)p_A(a\\mid x),\\\\\n(D_\\eta p)(F,F\\mid x,y)&=(1-\\eta)^2 .\n\\end{aligned}\n$$\nHere $p_A$ and $p_B$ are the successful-output marginals of $p$.",
+      "id": "independent-detector-loss",
+      "lean_fragment": "noncomputable def copeApplyLoss {mA mB : ℕ} (eta : ℝ) (p : CopeBinaryBox mA mB) :\n    CopeLossBox mA mB :=\n  fun x y a b =>\n    match a, b with\n    | some a, some b => eta ^ 2 * p x y a b\n    | none, some b => eta * (1 - eta) * (∑ a : Bool, p x y a b)\n    | some a, none => eta * (1 - eta) * (∑ b : Bool, p x y a b)\n    | none, none => (1 - eta) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local polytope $\\mathcal L$ is the convex hull of deterministic response pairs $x\\mapsto a'(x)$ and $y\\mapsto b'(y)$ with values in $\\{0,1,F\\}$.",
+      "id": "enlarged-local-polytope",
+      "lean_fragment": "def copeIsLocal {mA mB : ℕ} (q : CopeLossBox mA mB) : Prop :=\n  ∃ w : CopeLocalResponse mA mB → ℝ,\n    (∀ r, 0 ≤ w r) ∧ (∑ r : CopeLocalResponse mA mB, w r) = 1 ∧\n    ∀ x y a b, q x y a b =\n      ∑ r : CopeLocalResponse mA mB, if r.1 x = a ∧ r.2 y = b then w r else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\langle s,q\\rangle=\\sum_{x,y,a',b'}s^{xy}_{a'b'}q(a',b'\\mid x,y)$.",
+      "id": "local-polytope-and-bell-value",
+      "lean_fragment": "def copeIsLocal {mA mB : ℕ} (q : CopeLossBox mA mB) : Prop :=\n  ∃ w : CopeLocalResponse mA mB → ℝ,\n    (∀ r, 0 ≤ w r) ∧ (∑ r : CopeLocalResponse mA mB, w r) = 1 ∧\n    ∀ x y a b, q x y a b =\n      ∑ r : CopeLocalResponse mA mB, if r.1 x = a ∧ r.2 y = b then w r else 0\n\nnoncomputable def copeBellValue {mA mB : ℕ} (s q : CopeLossBox mA mB) : ℝ :=\n  ∑ x : Fin mA, ∑ y : Fin mB, ∑ a : Option Bool, ∑ b : Option Bool,\n    s x y a b * q x y a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\mathcal Q$ consists of the Born probabilities of bipartite states and local binary POVMs in finite-dimensional complex tensor-product spaces, with no fixed dimension bound. A pure state suffices because mixed states can be purified by enlarging one local space.",
+      "id": "tensor-product-quantum-class",
+      "lean_fragment": "-- Local factors represent binary POVM effects by adjoint times factor.\ndef copeIsQuantum {mA mB : ℕ} (p : CopeBinaryBox mA mB) : Prop :=\n  ∃ (dA dB : ℕ) (state : Fin dA → Fin dB → ℂ)\n    (alice : Fin mA → Bool → Fin dA → Fin dA → ℂ)\n    (bob : Fin mB → Bool → Fin dB → Fin dB → ℂ),\n    (∑ i : Fin dA, ∑ j : Fin dB, Complex.normSq (state i j)) = 1 ∧\n    (∀ x i u,\n      (∑ a : Bool, ∑ j : Fin dA, star (alice x a j i) * alice x a j u) =\n        (if i = u then 1 else 0)) ∧\n    (∀ y j v,\n      (∑ b : Bool, ∑ i : Fin dB, star (bob y b i j) * bob y b i v) =\n        (if j = v then 1 else 0)) ∧\n    ∀ x y a b, p x y a b =\n      ∑ i : Fin dA, ∑ j : Fin dB, Complex.normSq\n        (∑ u : Fin dA, ∑ v : Fin dB, alice x a i u * bob y b j v * state u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\\eta^*=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal{NS},\\ D_\\eta p\\notin\\mathcal L\\},\\qquad\n\\eta_c=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal Q,\\ D_\\eta p\\notin\\mathcal L\\}.$$",
+      "id": "actual-critical-efficiencies",
+      "lean_fragment": "noncomputable def copeCriticalEfficiency {mA mB : ℕ}\n    (admissible : CopeBinaryBox mA mB → Prop) : ℝ :=\n  sInf {eta : ℝ | eta ∈ Set.Icc 0 1 ∧\n    ∃ p : CopeBinaryBox mA mB, admissible p ∧ ¬ copeIsLocal (copeApplyLoss eta p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose a fixed Bell inequality $\\langle s,q\\rangle\\le k$ is valid for every $q\\in\\mathcal L$ and there is a fixed vertex $p^{\\mathrm{NS}}\\in\\mathcal{NS}$ such that\n$$\\forall\\eta\\in(\\eta^*,1],\\qquad \\langle s,D_\\eta p^{\\mathrm{NS}}\\rangle>k.$$",
+      "id": "fixed-no-signalling-optimal-witness",
+      "lean_fragment": "    ∀ (s : CopeLossBox mA mB) (k : ℝ),\n      (∀ q : CopeLossBox mA mB, copeIsLocal q → copeBellValue s q ≤ k) →\n      (∃ p : CopeBinaryBox mA mB, copeIsExtremeNoSignalling p ∧\n        ∀ eta ∈ Set.Icc (0 : ℝ) 1,\n          copeCriticalEfficiency (mA := mA) (mB := mB) copeIsNoSignalling < eta →\n          k < copeBellValue s (copeApplyLoss eta p)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must this same inequality be optimal for quantum correlations in every such scenario? That is, does the hypothesis imply\n$$\\forall\\eta\\in(\\eta_c,1]\\ \\exists p^{\\mathrm Q}\\in\\mathcal Q,\\qquad\n\\langle s,D_\\eta p^{\\mathrm Q}\\rangle>k?$$\nThe correlation $p^{\\mathrm Q}$ may depend on $\\eta$. The coefficients $s$ and bound $k$ are fixed throughout.",
+      "id": "quantum-transfer-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (mA mB : ℕ), 2 ≤ mA → 2 ≤ mB →\n    ∀ (s : CopeLossBox mA mB) (k : ℝ),\n      (∀ q : CopeLossBox mA mB, copeIsLocal q → copeBellValue s q ≤ k) →\n      (∃ p : CopeBinaryBox mA mB, copeIsExtremeNoSignalling p ∧\n        ∀ eta ∈ Set.Icc (0 : ℝ) 1,\n          copeCriticalEfficiency (mA := mA) (mB := mB) copeIsNoSignalling < eta →\n          k < copeBellValue s (copeApplyLoss eta p)) →\n      ∀ eta ∈ Set.Icc (0 : ℝ) 1,\n        copeCriticalEfficiency (mA := mA) (mB := mB) copeIsQuantum < eta →\n        ∃ p : CopeBinaryBox mA mB, copeIsQuantum p ∧ k < copeBellValue s (copeApplyLoss eta p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85d4a664ec931aa18d67a6cdf3782a39a0af1ebb",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates the threshold-transfer question for finite bipartite binary-outcome scenarios under independent equal-efficiency loss. It keeps the inequality and its extremal no-signalling witness fixed and lets the quantum witness depend on the efficiency.",
+      "credit": "Thomas Cope posed this question in The Binary-Outcome Detection Loophole and reported second-level NPA calculations for selected inequalities in two settings. The Trureturing refutation concerns his separate conjecture on the symmetric no-signalling detection threshold.",
+      "motivation": "A Bell inequality optimal for no-signalling correlations gives a fixed test for detecting nonlocal behaviour despite detector loss. Cope asks whether the same test reaches the critical efficiency of physically realizable quantum correlations.",
+      "statement": "Fix a bipartite Bell scenario with $m_A,m_B\\ge 2$ measurement inputs and two successful outputs per party. Let $D_\\eta$ be the independent detector-loss map with common efficiency $\\eta\\in[0,1]$. Its output alphabet for each party is $\\{0,1,F\\}$. Let $\\mathcal{NS}$ be the binary-output no-signalling polytope, $\\mathcal Q$ the set of binary-output tensor-product quantum correlations, and $\\mathcal L$ the local polytope on the enlarged output alphabets. Write $\\langle s,q\\rangle=\\sum_{x,y,a',b'}s^{xy}_{a'b'}q(a',b'\\mid x,y)$. Define\n$$\\eta^*=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal{NS},\\ D_\\eta p\\notin\\mathcal L\\},\\qquad\n\\eta_c=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal Q,\\ D_\\eta p\\notin\\mathcal L\\}.$$\n\nSuppose a fixed Bell inequality $\\langle s,q\\rangle\\le k$ is valid for every $q\\in\\mathcal L$ and there is a fixed vertex $p^{\\mathrm{NS}}\\in\\mathcal{NS}$ such that\n$$\\forall\\eta\\in(\\eta^*,1],\\qquad \\langle s,D_\\eta p^{\\mathrm{NS}}\\rangle>k.$$\n\nMust this same inequality be optimal for quantum correlations in every such scenario? That is, does the hypothesis imply\n$$\\forall\\eta\\in(\\eta_c,1]\\ \\exists p^{\\mathrm Q}\\in\\mathcal Q,\\qquad\n\\langle s,D_\\eta p^{\\mathrm Q}\\rangle>k?$$\nThe correlation $p^{\\mathrm Q}$ may depend on $\\eta$. The coefficients $s$ and bound $k$ are fixed throughout.",
+      "title": "Are no-signalling-optimal Bell inequalities also quantum-optimal under detector loss?"
+    },
+    "zh": {
+      "contribution": "本目标表述有限双边二元成功输出场景中的阈值转移问题。两侧探测损失独立且效率相同，原不等式和无信号顶点见证保持固定，量子见证可以随效率选择。",
+      "credit": "托马斯·科普在《二元输出的探测漏洞》中提出本问题，并报告了两个场景中选定不等式的二级 NPA 数值检验。Trureturing 团队的否证针对同文的对称无信号探测阈值猜想。",
+      "motivation": "达到无信号阈值的贝尔不等式为探测损失下的非局域性提供固定检验。科普询问同一检验是否也能达到量子关联的临界探测效率。",
+      "statement": "固定一个双边贝尔场景，双方分别有 $m_A,m_B\\ge 2$ 个测量输入，各有两个成功输出。记 $D_\\eta$ 为共同效率 $\\eta\\in[0,1]$ 下的独立探测损失映射。施加损失后，每方的输出集合为 $\\{0,1,F\\}$。记 $\\mathcal{NS}$ 为二元输出无信号多面体，$\\mathcal Q$ 为二元输出的张量积模型量子关联集，$\\mathcal L$ 为扩充输出后的局域多面体。令 $\\langle s,q\\rangle=\\sum_{x,y,a',b'}s^{xy}_{a'b'}q(a',b'\\mid x,y)$。定义\n$$\\eta^*=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal{NS},\\ D_\\eta p\\notin\\mathcal L\\},\\qquad\n\\eta_c=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal Q,\\ D_\\eta p\\notin\\mathcal L\\}.$$\n\n设一条固定的贝尔不等式 $\\langle s,q\\rangle\\le k$ 对每个 $q\\in\\mathcal L$ 均成立，且存在一个固定的无信号顶点 $p^{\\mathrm{NS}}\\in\\mathcal{NS}$ 满足\n$$\\forall\\eta\\in(\\eta^*,1],\\qquad \\langle s,D_\\eta p^{\\mathrm{NS}}\\rangle>k.$$\n\n在每个这样的场景中，同一条不等式是否也达到量子阈值？也就是说，上述假设是否推出\n$$\\forall\\eta\\in(\\eta_c,1]\\ \\exists p^{\\mathrm Q}\\in\\mathcal Q,\\qquad\n\\langle s,D_\\eta p^{\\mathrm Q}\\rangle>k?$$\n量子关联 $p^{\\mathrm Q}$ 可以依赖于 $\\eta$，系数 $s$ 与上界 $k$ 始终固定。",
+      "title": "达到无信号检测阈值的贝尔不等式也能达到量子阈值吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-092133-36EC-CopeNoSignallingBellWitnessQuantumOptimality",
+  "review_scope": {
+    "boundary_cases": "The strict efficiencies in the implication exclude equality with either threshold and include full efficiency. Total erasure gives the deterministic double-failure table.",
+    "correspondence": {
+      "conclusion": "At each efficiency strictly greater than the quantum critical efficiency and at most one, the implication asks for some quantum table whose lossy image strictly violates the same inequality.",
+      "correspondence": "The paper’s primed outputs correspond to the two Boolean successes and the separate failure output. The absence of a local model becomes negated membership in the convex hull of deterministic pairs.",
+      "definitions": "The frozen definitions encode finite conditional tables, standard no-signalling marginals and extremality, tensor-product Born probabilities, independent equal losses, locality, the Bell functional and both infima.",
+      "hypotheses": "An arbitrary real coefficient table and real bound are fixed for each eligible scenario. The bound holds on the enlarged local polytope and one fixed no-signalling vertex violates it strictly throughout the range above the no-signalling threshold.",
+      "reviewer": "site-review-IrkBYG-PQMEhX9QiAljrQcMRLGkUJDBwMzyOle3JBd8",
+      "scope": "The target is Cope’s quantum transfer question for binary success outcomes and common independent loss. The symmetric no-signalling formula and the appendix question about treating failure as a distinct outcome have their own original locations.",
+      "source_statement": "The opening paragraph of Cope’s quantum comparison asks if the same inequality optimal at the actual no-signalling threshold remains optimal at the quantum threshold."
+    },
+    "dependencies": "The target imports Mathlib. The correspondence uses finite convex decompositions, stability of locality under independent erasure, and the factorization and purification descriptions of Born probabilities.",
+    "domains": "Both setting counts are finite and at least two. The tables and efficiencies are real, the measurements and state use finite complex local spaces, and the post-loss table has three outputs per party.",
+    "nonvacuity": "Embedding a two-setting quantum Bell violation at full efficiency makes both infimum sets nonempty throughout the allowed setting ranges. Cope’s lifted two-setting example supplies a setting with a qualifying no-signalling witness.",
+    "preparer": "site-publication-85d4a664ec931aa18d67a6cdf3782a39a0af1ebb",
+    "reviewer": "site-review-IrkBYG-PQMEhX9QiAljrQcMRLGkUJDBwMzyOle3JBd8",
+    "source_sha256": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b",
+    "target_digest": "ffef09209b75959056be9520944a485eed78da79e672e1338b3b299209a3495c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Cope"
+    ],
+    "locator": "Page six, Comparison to Quantumly Realisable Thresholds, opening paragraph. Pages two and three give the definitions, including the third equation for detector loss.",
+    "path": "README.md",
+    "prior_credit": "Thomas Cope posed the transfer question and reported level-two NPA calculations for the selected inequalities in the two scenarios discussed at the end of the same subsection.",
+    "revision": "85d4a664ec931aa18d67a6cdf3782a39a0af1ebb",
+    "sha256": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b"
+  },
+  "source_digest": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b",
+  "sources": {
+    "README.md": {
+      "sha256": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev CopeBinaryBox (mA mB : ℕ) := Fin mA → Fin mB → Bool → Bool → ℝ\nabbrev CopeLossBox (mA mB : ℕ) := Fin mA → Fin mB → Option Bool → Option Bool → ℝ\nabbrev CopeLocalResponse (mA mB : ℕ) :=\n  (Fin mA → Option Bool) × (Fin mB → Option Bool)\n\ndef copeIsNoSignalling {mA mB : ℕ} (p : CopeBinaryBox mA mB) : Prop :=\n  (∀ x y a b, 0 ≤ p x y a b) ∧\n  (∀ x y, (∑ a : Bool, ∑ b : Bool, p x y a b) = 1) ∧\n  (∀ x y z a, (∑ b : Bool, p x y a b) = ∑ b : Bool, p x z a b) ∧\n  (∀ x z y b, (∑ a : Bool, p x y a b) = ∑ a : Bool, p z y a b)\n\ndef copeIsExtremeNoSignalling {mA mB : ℕ} (p : CopeBinaryBox mA mB) : Prop :=\n  copeIsNoSignalling p ∧\n  ∀ (q r : CopeBinaryBox mA mB) (t : ℝ), copeIsNoSignalling q →\n    copeIsNoSignalling r → 0 < t → t < 1 →\n    (∀ x y a b, p x y a b = t * q x y a b + (1 - t) * r x y a b) →\n    q = p ∧ r = p\n\n-- Local factors represent binary POVM effects by adjoint times factor.\ndef copeIsQuantum {mA mB : ℕ} (p : CopeBinaryBox mA mB) : Prop :=\n  ∃ (dA dB : ℕ) (state : Fin dA → Fin dB → ℂ)\n    (alice : Fin mA → Bool → Fin dA → Fin dA → ℂ)\n    (bob : Fin mB → Bool → Fin dB → Fin dB → ℂ),\n    (∑ i : Fin dA, ∑ j : Fin dB, Complex.normSq (state i j)) = 1 ∧\n    (∀ x i u,\n      (∑ a : Bool, ∑ j : Fin dA, star (alice x a j i) * alice x a j u) =\n        (if i = u then 1 else 0)) ∧\n    (∀ y j v,\n      (∑ b : Bool, ∑ i : Fin dB, star (bob y b i j) * bob y b i v) =\n        (if j = v then 1 else 0)) ∧\n    ∀ x y a b, p x y a b =\n      ∑ i : Fin dA, ∑ j : Fin dB, Complex.normSq\n        (∑ u : Fin dA, ∑ v : Fin dB, alice x a i u * bob y b j v * state u v)\n\nnoncomputable def copeApplyLoss {mA mB : ℕ} (eta : ℝ) (p : CopeBinaryBox mA mB) :\n    CopeLossBox mA mB :=\n  fun x y a b =>\n    match a, b with\n    | some a, some b => eta ^ 2 * p x y a b\n    | none, some b => eta * (1 - eta) * (∑ a : Bool, p x y a b)\n    | some a, none => eta * (1 - eta) * (∑ b : Bool, p x y a b)\n    | none, none => (1 - eta) ^ 2\n\ndef copeIsLocal {mA mB : ℕ} (q : CopeLossBox mA mB) : Prop :=\n  ∃ w : CopeLocalResponse mA mB → ℝ,\n    (∀ r, 0 ≤ w r) ∧ (∑ r : CopeLocalResponse mA mB, w r) = 1 ∧\n    ∀ x y a b, q x y a b =\n      ∑ r : CopeLocalResponse mA mB, if r.1 x = a ∧ r.2 y = b then w r else 0\n\nnoncomputable def copeBellValue {mA mB : ℕ} (s q : CopeLossBox mA mB) : ℝ :=\n  ∑ x : Fin mA, ∑ y : Fin mB, ∑ a : Option Bool, ∑ b : Option Bool,\n    s x y a b * q x y a b\n\nnoncomputable def copeCriticalEfficiency {mA mB : ℕ}\n    (admissible : CopeBinaryBox mA mB → Prop) : ℝ :=\n  sInf {eta : ℝ | eta ∈ Set.Icc 0 1 ∧\n    ∃ p : CopeBinaryBox mA mB, admissible p ∧ ¬ copeIsLocal (copeApplyLoss eta p)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (mA mB : ℕ), 2 ≤ mA → 2 ≤ mB →\n    ∀ (s : CopeLossBox mA mB) (k : ℝ),\n      (∀ q : CopeLossBox mA mB, copeIsLocal q → copeBellValue s q ≤ k) →\n      (∃ p : CopeBinaryBox mA mB, copeIsExtremeNoSignalling p ∧\n        ∀ eta ∈ Set.Icc (0 : ℝ) 1,\n          copeCriticalEfficiency (mA := mA) (mB := mB) copeIsNoSignalling < eta →\n          k < copeBellValue s (copeApplyLoss eta p)) →\n      ∀ eta ∈ Set.Icc (0 : ℝ) 1,\n        copeCriticalEfficiency (mA := mA) (mB := mB) copeIsQuantum < eta →\n        ∃ p : CopeBinaryBox mA mB, copeIsQuantum p ∧ k < copeBellValue s (copeApplyLoss eta p)\n",
+    "state": "preparing",
+    "target_digest": "ffef09209b75959056be9520944a485eed78da79e672e1338b3b299209a3495c"
+  },
+  "target_id": "proposition"
+}
