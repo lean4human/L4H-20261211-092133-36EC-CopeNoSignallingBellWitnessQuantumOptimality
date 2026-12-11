@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-092133-36EC-CopeNoSignallingBellWitnessQuantumOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a bipartite Bell scenario with $m_A,m_B\\ge 2$ measurement inputs and two successful outputs per party. Let $D_\\eta$ be the independent detector-loss map with common efficiency $\\eta\\in[0,1]$. Its output alphabet for each party is $\\{0,1,F\\}$. Let $\\mathcal{NS}$ be the binary-output no-signalling polytope, $\\mathcal Q$ the set of binary-output tensor-product quantum correlations, and $\\mathcal L$ the local polytope on the enlarged output alphabets. Write $\\langle s,q\\rangle=\\sum_{x,y,a',b'}s^{xy}_{a'b'}q(a',b'\\mid x,y)$. Define\n$$\\eta^*=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal{NS},\\ D_\\eta p\\notin\\mathcal L\\},\\qquad\n\\eta_c=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal Q,\\ D_\\eta p\\notin\\mathcal L\\}.$$\n\nSuppose a fixed Bell inequality $\\langle s,q\\rangle\\le k$ is valid for every $q\\in\\mathcal L$ and there is a fixed vertex $p^{\\mathrm{NS}}\\in\\mathcal{NS}$ such that\n$$\\forall\\eta\\in(\\eta^*,1],\\qquad \\langle s,D_\\eta p^{\\mathrm{NS}}\\rangle>k.$$\n\nMust this same inequality be optimal for quantum correlations in every such scenario? That is, does the hypothesis imply\n$$\\forall\\eta\\in(\\eta_c,1]\\ \\exists p^{\\mathrm Q}\\in\\mathcal Q,\\qquad\n\\langle s,D_\\eta p^{\\mathrm Q}\\rangle>k?$$\nThe correlation $p^{\\mathrm Q}$ may depend on $\\eta$. The coefficients $s$ and bound $k$ are fixed throughout.",
+          "title": "Are no-signalling-optimal Bell inequalities also quantum-optimal under detector loss?",
+          "value": "Determines whether a Bell inequality that attains the no-signalling threshold can be used unchanged to certify quantum nonlocality down to the quantum critical efficiency."
+        },
+        "zh": {
+          "statement": "固定一个双边贝尔场景，双方分别有 $m_A,m_B\\ge 2$ 个测量输入，各有两个成功输出。记 $D_\\eta$ 为共同效率 $\\eta\\in[0,1]$ 下的独立探测损失映射。施加损失后，每方的输出集合为 $\\{0,1,F\\}$。记 $\\mathcal{NS}$ 为二元输出无信号多面体，$\\mathcal Q$ 为二元输出的张量积模型量子关联集，$\\mathcal L$ 为扩充输出后的局域多面体。令 $\\langle s,q\\rangle=\\sum_{x,y,a',b'}s^{xy}_{a'b'}q(a',b'\\mid x,y)$。定义\n$$\\eta^*=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal{NS},\\ D_\\eta p\\notin\\mathcal L\\},\\qquad\n\\eta_c=\\inf\\{\\eta\\in[0,1]:\\exists p\\in\\mathcal Q,\\ D_\\eta p\\notin\\mathcal L\\}.$$\n\n设一条固定的贝尔不等式 $\\langle s,q\\rangle\\le k$ 对每个 $q\\in\\mathcal L$ 均成立，且存在一个固定的无信号顶点 $p^{\\mathrm{NS}}\\in\\mathcal{NS}$ 满足\n$$\\forall\\eta\\in(\\eta^*,1],\\qquad \\langle s,D_\\eta p^{\\mathrm{NS}}\\rangle>k.$$\n\n在每个这样的场景中，同一条不等式是否也达到量子阈值？也就是说，上述假设是否推出\n$$\\forall\\eta\\in(\\eta_c,1]\\ \\exists p^{\\mathrm Q}\\in\\mathcal Q,\\qquad\n\\langle s,D_\\eta p^{\\mathrm Q}\\rangle>k?$$\n量子关联 $p^{\\mathrm Q}$ 可以依赖于 $\\eta$，系数 $s$ 与上界 $k$ 始终固定。",
+          "title": "达到无信号检测阈值的贝尔不等式也能达到量子阈值吗？",
+          "value": "判定达到无信号阈值的贝尔不等式能否原样用于检验量子非局域性，直至量子临界探测效率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Cope"
+        ],
+        "locator": "Page six, Comparison to Quantumly Realisable Thresholds, opening paragraph. Pages two and three give the definitions, including the third equation for detector loss.",
+        "path": "README.md",
+        "prior_credit": "Thomas Cope posed the transfer question and reported level-two NPA calculations for the selected inequalities in the two scenarios discussed at the end of the same subsection.",
+        "revision": "85d4a664ec931aa18d67a6cdf3782a39a0af1ebb",
+        "sha256": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b"
+      },
+      "state": "preparing",
+      "target_digest": "ffef09209b75959056be9520944a485eed78da79e672e1338b3b299209a3495c"
+    }
+  }
 }
