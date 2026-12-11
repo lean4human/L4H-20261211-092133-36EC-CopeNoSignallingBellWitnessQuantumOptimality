@@ -24,6 +24,30 @@
           "value": "判定达到无信号阈值的贝尔不等式能否原样用于检验量子非局域性，直至量子临界探测效率。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict efficiencies in the implication exclude equality with either threshold and include full efficiency. Total erasure gives the deterministic double-failure table.",
+        "correspondence": {
+          "conclusion": "At each efficiency strictly greater than the quantum critical efficiency and at most one, the implication asks for some quantum table whose lossy image strictly violates the same inequality.",
+          "correspondence": "The paper’s primed outputs correspond to the two Boolean successes and the separate failure output. The absence of a local model becomes negated membership in the convex hull of deterministic pairs.",
+          "definitions": "The frozen definitions encode finite conditional tables, standard no-signalling marginals and extremality, tensor-product Born probabilities, independent equal losses, locality, the Bell functional and both infima.",
+          "hypotheses": "An arbitrary real coefficient table and real bound are fixed for each eligible scenario. The bound holds on the enlarged local polytope and one fixed no-signalling vertex violates it strictly throughout the range above the no-signalling threshold.",
+          "reviewer": "site-review-IrkBYG-PQMEhX9QiAljrQcMRLGkUJDBwMzyOle3JBd8",
+          "scope": "The target is Cope’s quantum transfer question for binary success outcomes and common independent loss. The symmetric no-signalling formula and the appendix question about treating failure as a distinct outcome have their own original locations.",
+          "source_statement": "The opening paragraph of Cope’s quantum comparison asks if the same inequality optimal at the actual no-signalling threshold remains optimal at the quantum threshold."
+        },
+        "dependencies": "The target imports Mathlib. The correspondence uses finite convex decompositions, stability of locality under independent erasure, and the factorization and purification descriptions of Born probabilities.",
+        "domains": "Both setting counts are finite and at least two. The tables and efficiencies are real, the measurements and state use finite complex local spaces, and the post-loss table has three outputs per party.",
+        "evidence": {
+          "audit_sha256": "0a09f2b368118dd07e6de60ed2f2a07a1bfe3b57807442730852f4822f199465",
+          "owner_pull_request": 1,
+          "proposal_sha256": "817e3ad5be66cdb83416ca17c557f1697512aae4816aef904ac7172796e57272"
+        },
+        "nonvacuity": "Embedding a two-setting quantum Bell violation at full efficiency makes both infimum sets nonempty throughout the allowed setting ranges. Cope’s lifted two-setting example supplies a setting with a qualifying no-signalling witness.",
+        "preparer": "site-publication-85d4a664ec931aa18d67a6cdf3782a39a0af1ebb",
+        "reviewer": "site-review-IrkBYG-PQMEhX9QiAljrQcMRLGkUJDBwMzyOle3JBd8",
+        "source_sha256": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b",
+        "target_digest": "ffef09209b75959056be9520944a485eed78da79e672e1338b3b299209a3495c"
+      },
       "source": {
         "authors": [
           "Thomas Cope"
@@ -34,7 +58,7 @@
         "revision": "85d4a664ec931aa18d67a6cdf3782a39a0af1ebb",
         "sha256": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ffef09209b75959056be9520944a485eed78da79e672e1338b3b299209a3495c"
     }
   }

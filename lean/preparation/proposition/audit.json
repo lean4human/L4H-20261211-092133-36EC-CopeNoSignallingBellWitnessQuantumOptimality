@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Unequal setting counts are allowed and the two-input case is included on each side.",
+      "clause": "scenario",
+      "conclusion": "For each such setting pair the target asks the same conditional witness-transfer question.",
+      "definitions": "Each setting type is a finite index beginning at zero and each successful outcome is Boolean.",
+      "dependencies": "The finite input and output types are used by the loss, locality and coefficient definitions.",
+      "hypotheses": "Both parties have at least two inputs and retain a separate outcome for detection failure.",
+      "nonvacuity": "The stated setting sizes admit a two-setting nonlocal quantum example at full detection.",
+      "quantifiers": "The statement ranges over every ordered pair of finite numbers of measurement inputs.",
+      "scope_and_credit": "These are Cope’s finite bipartite binary scenarios, including his asymmetric example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extremality test excludes weights zero and one and requires whole-table equality.",
+      "clause": "no-signalling-and-vertices",
+      "conclusion": "The vertex condition permits only identical endpoints in any interior convex representation.",
+      "definitions": "Summing over one party’s successful outputs yields the other party’s probability marginal.",
+      "dependencies": "Equation three confirms the marginal indexing used to resolve the misprints in the first two equations.",
+      "hypotheses": "The table is nonnegative and normalized and both marginals are unaffected by the distant input.",
+      "nonvacuity": "The polytope contains deterministic tables and the finite polytope has extreme points.",
+      "quantifiers": "Each constraint is pointwise, and extremality tests every nontrivial segment of the polytope.",
+      "scope_and_credit": "The standard no-signalling constraints express the intended definitions in Cope’s preliminaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero efficiency forces both failures and full efficiency preserves the original binary table.",
+      "clause": "independent-detector-loss",
+      "conclusion": "The four branches give exactly the probabilities specified by the paper’s third equation.",
+      "definitions": "The loss map uses the original table, its two marginals and an all-failure probability.",
+      "dependencies": "Summing opposite-party successful outputs gives the marginal for the surviving detector.",
+      "hypotheses": "The efficiencies of the independent detectors agree and both lie in the closed unit interval.",
+      "nonvacuity": "Independent losses produce normalized probabilities for every admissible input table.",
+      "quantifiers": "The map is pointwise in both inputs and enumerates each pair of successful or failed outputs.",
+      "scope_and_credit": "The source specifies the equal and independent loss model in the second printed page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Responses may always fail, and arbitrary response pairs may have weight zero in the mixture.",
+      "clause": "enlarged-local-polytope",
+      "conclusion": "Each conditional entry is the sum of the weights whose response pair agrees with those chosen outputs.",
+      "definitions": "Each extremal local response used in the mixture is a pair of deterministic functions of individual inputs.",
+      "dependencies": "Finiteness makes the convex combination a finite sum, and each weight is independent of the input pair.",
+      "hypotheses": "All weights are nonnegative and sum to one over the finite set of deterministic response pairs.",
+      "nonvacuity": "A point mass at a pair of deterministic response functions meets the locality definition.",
+      "quantifiers": "One mixture weight function works simultaneously at every input pair and every enlarged output pair.",
+      "scope_and_credit": "Cope gives the deterministic convex hull characterization on printed page two, then applies it to the enlarged scenario.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights may vanish and both successful symbols and the failure symbol occur in the sums.",
+      "clause": "local-polytope-and-bell-value",
+      "conclusion": "The weighted sum evaluates every pair of settings and every pair of enlarged output symbols.",
+      "definitions": "The local set is the convex hull of deterministic pairs and the Bell value is the real coefficient sum.",
+      "dependencies": "The Boolean-plus-failure representation is used consistently for both the table and the coefficients.",
+      "hypotheses": "The response functions use only their own side’s inputs and can output either success or failure.",
+      "nonvacuity": "Any single deterministic response pair yields a local table by giving it all the weight.",
+      "quantifiers": "Mixture weights are indexed by complete deterministic responses and shared across every input pair.",
+      "scope_and_credit": "Cope’s definition of a Bell inequality is a linear local bound, and it includes valid non-facet inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local dimension fails normalization and pure states cover mixed states by local enlargement.",
+      "clause": "tensor-product-quantum-class",
+      "conclusion": "The squared norm of the tensor product action equals the Born probability for both selected effects.",
+      "definitions": "The adjoint times each local matrix gives the corresponding positive measurement effect.",
+      "dependencies": "Matrix square roots realize arbitrary positive effects and local purification retains the joint statistics.",
+      "hypotheses": "The state is normalized and the effects on each side sum to the identity at each input.",
+      "nonvacuity": "Product states and the qubit Bell examples are available within the stated measurement model.",
+      "quantifiers": "The state and two local families of binary measurements may range over all finite local dimensions.",
+      "scope_and_credit": "The quantum class means tensor-product realizability. The paper uses NPA sets as outer approximations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complete failure is local, full detection is included, and comparison above either infimum is strict.",
+      "clause": "actual-critical-efficiencies",
+      "conclusion": "The minimum of the vertex thresholds equals the no-signalling infimum since the loss map preserves convex combinations.",
+      "definitions": "The infimum is taken in the same scenario over efficiencies whose lossy images lie outside the local polytope.",
+      "dependencies": "Locality survives further independent erasure, and the finite local polytope is closed. These facts justify the threshold conventions.",
+      "hypotheses": "Efficiencies are bounded by zero and one, and the selected class is either no-signalling or quantum.",
+      "nonvacuity": "A two-input quantum Bell violation embeds into every allowed scenario at full efficiency, so both infimum sets are inhabited.",
+      "quantifiers": "For each efficiency and class, membership in the infimum set asks for some admissible nonlocal table.",
+      "scope_and_credit": "Cope’s actual no-signalling threshold is used irrespective of the separate proposed formula for symmetric scenarios.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint at the threshold itself is excluded and full efficiency is included in the quantified range.",
+      "clause": "fixed-no-signalling-optimal-witness",
+      "conclusion": "The fixed no-signalling witness yields a strict violation at each efficiency above the actual no-signalling threshold.",
+      "definitions": "Local validity uses the enlarged polytope, and no-signalling optimality tests the fixed vertex after loss.",
+      "dependencies": "Extremality, the independent loss model, the actual threshold and the Bell evaluation govern the premise.",
+      "hypotheses": "The inequality is a weak bound on all local tables and has one fixed extremal witness over the whole required efficiency range.",
+      "nonvacuity": "The two-input example discussed by Cope exhibits an optimal Bell inequality for a generalized PR box.",
+      "quantifiers": "The coefficients and bound are fixed universally before the existential choice of one no-signalling vertex.",
+      "scope_and_credit": "The extremal witness comes from Cope’s preceding paragraph, which explains the notation in his transfer question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint at the quantum infimum is excluded, while full efficiency is included when the strict comparison holds.",
+      "clause": "quantum-transfer-question",
+      "conclusion": "The requested implication gives a strict violation by a quantum table at every efficiency above the quantum critical value.",
+      "definitions": "Quantum correlations are pre-loss binary tables and are tested after applying the common loss map.",
+      "dependencies": "The comparison uses the same scenario, loss map, local polytope and inequality as in the no-signalling premise.",
+      "hypotheses": "The original coefficients and upper bound stay fixed, under local validity and the vertex-witness hypothesis.",
+      "nonvacuity": "The threshold admits some Bell violation at high efficiency, and this question asks whether the designated inequality detects it.",
+      "quantifiers": "For each qualifying efficiency there exists a quantum correlation that may depend on that efficiency.",
+      "scope_and_credit": "Cope explicitly asks this independent transfer question. His reported numerical tests concern selected inequalities and efficiencies.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "817e3ad5be66cdb83416ca17c557f1697512aae4816aef904ac7172796e57272",
+  "repository": "lean4human/L4H-20261211-092133-36EC-CopeNoSignallingBellWitnessQuantumOptimality",
+  "reviewer_operation": "site-review-IrkBYG-PQMEhX9QiAljrQcMRLGkUJDBwMzyOle3JBd8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover both efficiency thresholds and every premise and conclusion of Cope’s quantum comparison question. The paper’s preceding fixed-extremal-witness paragraph and its later fixed-efficiency search specify the two witness quantifier orders. The preliminaries supply the finite probability tables, local model, independent detector loss and threshold conventions. The questions about the symmetric threshold and the asymmetric appendix inequality concern different propositions.",
+  "source_digest": "9cb71b35dd204bcc06908d13c2be40123e494a114ed60b29f2015ad2b5877b3b",
+  "target_id": "proposition"
+}
